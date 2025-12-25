@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register User</title>
+    <style>
+        
+        .container {
+            margin-left: auto;
+        }
+
+        form {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            border: 1px solid lightgray;
+            background-color: rgba(0, 0, 0, 0.1);
+            width: 300px;
+            padding:    50px;
+        }
+        form input {
+            width: 97%;
+            height: 30px;
+            border: 1px solid lightgray;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form method="post" action="/register" id="regform">
+            <h3 style="text-align: center;">Registration form</h3>
+            <h4><label for="name">Enter name</label></h4>
+            <input type="text" name="name" id="name">
+            <h4><label for="age">Enter age</label></h4>
+            <input type="number" name="age" id="age">
+            <h4><label for="email">Primary email</label></h4>
+            <input type="email" name="email" id="email">
+            <hr>
+            <input type="submit" value="Register">
+        </form>
+    </div>
+    <script>
+        var form = document.querySelector("#regform");
+        form.addEventListener("submit", function(ev) {
+            ev.preventDefault();
+            var formData = new FormData(ev.target);
+            var jsonData = Object.fromEntries(formData.entries());
+            var address = ev.target.getAttribute("action");
+            fetch(address, {
+                method: "POST",
+                body: JSON.stringify(jsonData),
+                headers: {
+                    "Content-type": "application/json"
+                }
+            }).then(res => res.json())
+            .then(result => {
+                console.log(result.data);
+            }).catch(err => {
+                console.log(err);
+            });
+        });
+
+    </script>
+</body>
+</html>

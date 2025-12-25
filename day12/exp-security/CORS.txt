@@ -1,0 +1,11 @@
+Middleware:
+CORS
+
+API: www.mysite.com/api/products
+
+Browsers ensure that only a site loaded from www.mysite.com can access this API
+
+www.othersite.com --> Should not be able to acccess your API -> CORS -> Cross Origin Request Sharing
+
+Backend -> www.mysite.com
+Frontend -> www.othersite.com

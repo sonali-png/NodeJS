@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add product</title>
+    <style>
+        .container {
+            margin-left: auto;
+        }
+        form {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            border: 1px solid lightgray;
+            background-color: rgba(0, 0, 0, 0.1);
+            width: 300px;
+            padding: 50px;
+            margin-bottom: 20px;
+        }
+        form input , select{
+            width: 97%;
+            height: 30px;
+            border: 1px solid lightgray;
+            border-radius: 5px;
+        }
+        .input-group span {
+            margin-top:20px;
+            padding: 6px;
+            font-size: 12px;
+            font-family: Consolas;
+            font-weight: 500;
+            color:darkred;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <form method="post" action="/add-product" id="prodform">
+            <h3 style="text-align: center;">Product form</h3>
+            <div class="input-group">
+                <h4><label for="name">Name</label></h4>
+                <input type="text" name="name" id="name">
+            </div>
+            <div class="input-group">
+                <h4><label for="desc">Description</label></h4>
+                <input type="text" name="desc" id="desc">
+            </div>
+            <div class="input-group">
+                <h4><label for="quantity">Quantity</label></h4>
+                <input type="number" name="quantity" id="quantity">
+            </div>
+            <div class="input-group">
+                <h4><label for="color">Color</label></h4>
+                <select name="color" id="color">
+                    <option value="">Select color</option>
+                    <option value="red">Red</option>
+                    <option value="blue">Blue</option>
+                    <option value="pink">Pink</option>
+                    <option value="green">Green</option>
+                    <option value="yellow">Yellow</option>
+                </select>
+            </div>
+            <hr>
+            <input type="submit" value="Add product">
+        </form>
+    </div>
+    <script>
+        var form = document.querySelector("#prodform");
+        form.addEventListener("submit", async function(ev) {
+            ev.preventDefault();
+            var formData = new FormData(ev.target);
+            var jsonData = Object.fromEntries(formData.entries());
+            var address = ev.target.getAttribute("action");
+            try {
+                let res = await fetch( address, {
+                    method: "POST",
+                    body: JSON.stringify(jsonData),
+                    headers: {
+                        "Content-type": "application/json"
+                    }
+                });
+                let result = await(res.json());
+                //if there are errors 
+                if(!res.ok){
+                    result.errors.forEach(err =>{
+                        const html = document.querySelector(`#${err.path}`);
+                        const errHtml = document.createElement("span");
+                        errHtml.innerHTML = err.msg + "<br>";
+                        html.parentElement.appendChild(errHtml);
+                    });
+                }
+                else{
+                    alert("Product Added successfully");
+                }
+            } catch(err) {
+                alert("Unexpected Error");
+                console.log(err);
+            }
+        });
+    </script>
+</body>
+</html>

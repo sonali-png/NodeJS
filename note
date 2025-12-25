@@ -1,0 +1,11 @@
+npm install express-validator
+https://github.com/sonali-png/node
+
+https://nodejs.org/en/learn/asynchronous-work/asynchronous-flow-control
+
+npm init -y
+npm install cors
+
+cors is first layer of security
+
+npm install express-rate-limit
